@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts | Your Aesthetic Phonebook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Phosphor Icons for that premium look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Contacts</h1>
+            <div class="action-bar">
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search contacts...">
+                </div>
+                <button class="btn btn-primary" onclick="openModal()">
+                    <i class="ph ph-plus"></i> New Contact
+                </button>
+            </div>
+        </header>
+
+        <main class="contacts-grid" id="contactsGrid">
+            <!-- Contacts will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 2rem;">New Contact</h2>
+            <form id="contactForm">
+                <input type="hidden" id="contactId">
+                <div class="form-group" style="text-align: center;">
+                    <div id="imagePreview"
+                        style="width: 80px; height: 80px; border-radius: 20px; background: var(--glass); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed var(--glass-border);">
+                        <i class="ph ph-user" style="font-size: 2rem; color: var(--text-dim);"></i>
+                    </div>
+                    <label for="imageInput" class="btn"
+                        style="display: inline-flex; font-size: 0.8rem; padding: 0.4rem 1rem; border: 1px solid var(--glass-border); color: var(--text-dim);">
+                        <i class="ph ph-camera"></i> Choose Photo
+                    </label>
+                    <input type="file" id="imageInput" style="display: none;" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="+1 234 567 890">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea id="notes" rows="3" placeholder="Add some notes..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save Contact</button>
+                    <button type="button" class="btn" onclick="closeModal()"
+                        style="border: 1px solid var(--glass-border); color: white;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
