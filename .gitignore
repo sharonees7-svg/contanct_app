@@ -5,3 +5,4 @@ contacts.db
 static/uploads/*
 .DS_Store
 .env
+.pem
